@@ -1,93 +1,89 @@
-# Lab 4
+# CSE 360 - Introduction to Mobile Robotics
+
+**Due: 5/2/2025 EOD**
+
+## Lab 4: Localizing the Robot
+
+## Objective:
+
+In this lab, you will localize a robot by detecting colored objects in its environment. You'll construct a simple map of your environment, measure the true positions of landmarks, and compare ground-truth robot positions with those estimated via visual sensing.
+
+## Materials
+
+- Moorebot Scout
+- A brightly-colored object
+- Python or Matlab interface
+
+## Procedure:
+
+### Step 1: Map Construction
+
+1. Create a coordinate system for your test area (e.g., in centimeters, origin at a corner).
+
+2. Place 2-3 distinct colored objects (e.g., orange cone, white pin, colored balls) in known positions within that frame. You will have to measure them with a ruler or some other measurement device.
+
+3. Record the (x, y) position of each object in a table. This is your map.
+
+| Object | x | y |
+|--------|---|---|
+| Object 1 |   |   |
+| Object 2 |   |   |
+| Object 3 |   |   |
 
 
+### Step 2: Data Collection
 
-## Getting started
+For three different robot positions:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. Place the robot at a known location on your map.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+2. Capture a screenshot of the robot’s camera view.
 
-## Add your files
+3. Use tools (e.g., ruler, iPhone, trigonometry, geometry) to estimate the real-world distance from the robot to visible object(s).
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+4. Take a screenshot of the robot's POV.
 
-```
-cd existing_repo
-git remote add origin http://gitlab.cse.lehigh.edu/cse360-introduction-to-mobile-robotics/spring-2025/labs/lab-4.git
-git branch -M main
-git push -uf origin main
-```
+5. Move the robot forward approximately 0.5 meters. Take another screenshot of the robot's POV.
 
-## Integrate with your tools
+6. Rotate the robot 45 degrees. Take another screenshot of the robot's POV.
 
-- [ ] [Set up project integrations](http://gitlab.cse.lehigh.edu/cse360-introduction-to-mobile-robotics/spring-2025/labs/lab-4/-/settings/integrations)
+7. Move the robot forward approximately 0.5 meters. Take another screenshot of the robot's POV.
 
-## Collaborate with your team
+After this step, you should have at least 3 total screenshots.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Step 3: Camera Calibration
 
-## Test and Deploy
+1. Use the checkerboard calibration method to calibrate the camera (as covered in the earlier lab).
+2. Save your camera matrix and distortion coefficients to correct the robot's images
 
-Use the built-in continuous integration in GitLab.
+### Step 4: Write a Localizer
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+1. Write an EKF localization algorithm to localize your robot. The inputs to this algorithm will be
+    1. The robots initial location estimate.
+    2. An estimate of the uncertainty in the robot's initial location. How will you estimate this?
+    3. The map you made from Step 1
+    4. Three corrected snapshots from the robot's camera.
+    5. The 3 commands that were given to the robot: move forward 0.5m, rotate 45 degrees, move forward 0.5m.
 
-***
+2. Use your localization algorithm to determine how the robot's uncertainty in its position changes as it moves and observes the various objects.
 
-# Editing this README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Step 5: Analysis
 
-## Suggestions for a good README
+For each of the three positions:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+1. Compare true vs. estimated location.
+2. Discuss accuracy and possible error sources (e.g., angle estimation, camera distortion, color misdetection).
+3. For the correspondence error case, explain why the robot's belief diverged and what could help prevent such errors.
 
-## Name
-Choose a self-explaining name for your project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Deliverables:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. Code: Localization routine
+2. A graphic showing:
+    1. The location of the objects in the map. 
+    2. The ground truth location of the robot in each location
+    3. The localization estimate for the robot's location and uncertainty (plot the covariance matrix as an oval in the map)
+3. Camera Frames:
+    - Raw frame from the camera.
+    - Undistorted frames
