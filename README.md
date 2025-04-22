@@ -74,8 +74,6 @@ For each of the three positions:
 
 1. Compare true vs. estimated location.
 2. Discuss accuracy and possible error sources (e.g., angle estimation, camera distortion, color misdetection).
-3. For the correspondence error case, explain why the robot's belief diverged and what could help prevent such errors.
-
 
 ## Deliverables:
 
