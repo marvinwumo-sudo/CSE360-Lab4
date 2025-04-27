@@ -27,8 +27,8 @@ In this lab, you will localize a robot by detecting colored objects in its envir
 | Object | x | y |
 |--------|---|---|
 | Object 1 | 0 | 150 |
-| Object 2 | 112  | 77  |
-| Object 3 | 135  | 37  |
+| Object 2 | -37  | 135  |
+| Object 3 | -77  | 112  |
 
 
 ### Step 2: Data Collection
