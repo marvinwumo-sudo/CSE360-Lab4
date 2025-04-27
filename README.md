@@ -75,6 +75,24 @@ For each of the three positions:
 1. Compare true vs. estimated location.
 2. Discuss accuracy and possible error sources (e.g., angle estimation, camera distortion, color misdetection).
 
+```
+For initial position:
+    The true and estimated location are exactly the same.  
+
+For position 1 (move forward 0.5m):
+    The estimated distance is slightly shorter than 0.5m (ground truth).
+    Uncertainties in calibration, and a little bit of camera distortion.  
+
+For position 2 (rotate 45 degrees):
+    The estimated rotation angle is slightly larger than 45 degrees (ground truth).
+    During experiment, we rotated the robot manually without precise measurement.
+    
+For position 3 (move forward 0.5m after rotation):
+    The starting point is behind the end point in the previous motion. And the distance of movement is slightly shorter than 0.5m
+    This is probably because of errors in angle estimation, as well as the distortion in camera.
+
+```
+
 ## Deliverables:
 
 1. Code: Localization routine
